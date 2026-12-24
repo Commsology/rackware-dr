@@ -175,4 +175,4 @@ RackWare will not do it for you.
 ## Next steps
 
 - [Plan cross-region DR for Virtual Servers for VPC](03-cross-region-vpc.md) shows what this looks like across two IBM Cloud regions, and what the network has to do.
-- [RackWare RMM disaster recovery architecture on IBM Cloud](../reference-architectures/reference-architecture-rackware-dr.md#virt-sol-rackware-dr-target-state) describes the three target states in full.
+- [RackWare RMM disaster recovery architecture on IBM Cloud](../reference-architecture-rackware-dr.md#virt-sol-rackware-dr-target-state) describes the three target states in full.

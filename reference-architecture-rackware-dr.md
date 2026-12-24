@@ -45,10 +45,10 @@ A fifth combination, **ROVS → VPC**, was tested but has no architecture page y
 **About the measurements on these pages.** Measurements come from a RackWare RMM 7.7.4.19 proof of concept. It tested ROVS → ROVS and ROVS → VPC. It did not test a VPC, VMware or other external source. It used two ROVS clusters in Frankfurt, treated as two regions by decision, so **every time quoted from it was measured over a same-region link**, with one or a few machines and no application load. A real cross-region link may be slower.
 {: note}
 
-![RackWare DR modes — in-cloud (source and target both in IBM Cloud) and hybrid (source outside IBM Cloud, target in IBM Cloud), each for VPC and ROVS targets](../images/rackware-dr-hub/rackware-dr-modes.drawio.svg "RackWare DR modes — in-cloud and hybrid, each for VPC and ROVS targets")
+![RackWare DR modes — in-cloud (source and target both in IBM Cloud) and hybrid (source outside IBM Cloud, target in IBM Cloud), each for VPC and ROVS targets](images/rackware-dr-modes.drawio.svg "RackWare DR modes — in-cloud and hybrid, each for VPC and ROVS targets")
 {: caption="Figure 1. RackWare DR modes" caption-side="bottom"}
 
-[Download the editable diagram (draw.io SVG)](../images/rackware-dr-hub/rackware-dr-modes.drawio.svg).
+[Download the editable diagram (draw.io SVG)](images/rackware-dr-modes.drawio.svg).
 
 Bold items are the RackWare components in the DR region. Grey frames are the source environments.
 
@@ -63,10 +63,10 @@ Figure 2 shows the shape that all four scenarios share. The RMM Server is deploy
 
 Around this core sit the supporting services the recovered workloads depend on at failover (Active Directory, DNS, key management, licensing, and monitoring), which you do not want RackWare to replicate, and the RMM's own resilience model.
 
-![The common RackWare DR architecture shared by all four scenarios, showing the RMM Server in the DR-region VPC, Stage 1 capture from source to ZFS Capture Storage, Stage 2 Assign to the target, and the surrounding supporting services](../images/rackware-dr-hub/rackware-dr-common-architecture.drawio.svg "Common RackWare DR architecture")
+![The common RackWare DR architecture shared by all four scenarios, showing the RMM Server in the DR-region VPC, Stage 1 capture from source to ZFS Capture Storage, Stage 2 Assign to the target, and the surrounding supporting services](images/rackware-dr-common-architecture.drawio.svg "Common RackWare DR architecture")
 {: caption="Figure 2. The architecture shape shared by all four scenarios" caption-side="bottom"}
 
-[Download the editable diagram (draw.io SVG)](../images/rackware-dr-hub/rackware-dr-common-architecture.drawio.svg).
+[Download the editable diagram (draw.io SVG)](images/rackware-dr-common-architecture.drawio.svg).
 
 Bold items are the RackWare components in the DR region. Grey items are outside RackWare.
 
@@ -158,10 +158,10 @@ Store-and-Forward decouples source and target operations, is required for the Dy
 
 In a Store-and-Forward sync, replication is periodic file-level sync, not block-level continuous data protection, and it runs in two stages within the RMM-orchestrated Wave schedule. Stage 1 moves changes from the source filesystem to the Image on the RMM; Stage 2 applies that Image to the target.
 
-![Stage 1 captures changed bytes from the source filesystem into the Image on the RMM ZFS Capture Storage; Stage 2 applies that Image to the target](../images/rackware-dr-hub/rackware-dr-stage1-stage2.drawio.svg "Stage 1 and Stage 2 replication")
+![Stage 1 captures changed bytes from the source filesystem into the Image on the RMM ZFS Capture Storage; Stage 2 applies that Image to the target](images/rackware-dr-stage1-stage2.drawio.svg "Stage 1 and Stage 2 replication")
 {: caption="Figure 3. Stage 1 and Stage 2 in a Store-and-Forward sync" caption-side="bottom"}
 
-[Download the editable diagram (draw.io SVG)](../images/rackware-dr-hub/rackware-dr-stage1-stage2.drawio.svg).
+[Download the editable diagram (draw.io SVG)](images/rackware-dr-stage1-stage2.drawio.svg).
 
 Bold items are the Store-and-Forward path, which is the default for DR. The dashed line is Direct Assign.
 
@@ -203,10 +203,10 @@ The network identity decision determines what IP address (or addresses) the targ
 
 The network identity decision cascades into the network topology of the replication path, specifically whether a Bridge is required so the same IP can coexist on both sides of the replication link. Although RackWare calls this a Bridge, it is not a Layer 2 bridge; it is simply a device performing NAT. The {{site.data.keyword.cloud_notm}} VPC-platform mechanics of BYOIP and reserved IPs are documented in the [source-IP retention companion guide](source-ip-retention-vpc-dr.md).
 
-![Network identity modes and where the Bridge sits in the replication path](../images/rackware-dr-hub/rackware-dr-network-identity.drawio.svg "Network identity modes")
+![Network identity modes and where the Bridge sits in the replication path](images/rackware-dr-network-identity.drawio.svg "Network identity modes")
 {: caption="Figure 4. Network identity modes and the Bridge in the replication path" caption-side="bottom"}
 
-[Download the editable diagram (draw.io SVG)](../images/rackware-dr-hub/rackware-dr-network-identity.drawio.svg).
+[Download the editable diagram (draw.io SVG)](images/rackware-dr-network-identity.drawio.svg).
 
 Bold items are the RackWare components in the DR path. Grey items are the source.
 

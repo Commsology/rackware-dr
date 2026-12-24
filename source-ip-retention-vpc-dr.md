@@ -168,10 +168,10 @@ Three enforcement points produce the steady-state non-advertisement of the sourc
 
 To assist in knowledge transfer, the following example is used, as shown in the diagram that follows. Every protected {{site.data.keyword.vsi_is_short}} has two NICs: a workload (failover) NIC that keeps the same IP on the source and the target, and a replication NIC on a different, routable CIDR that carries the replication and control traffic.
 
-![Dual-NIC source-IP retention design, showing the workload (failover) NIC keeping the same IP on source and target and the replication NIC on a separate routable CIDR](../images/vpc-source-ip-retention/vpc-dr-dual-nic-retained-ip.drawio.svg "Dual-NIC source-IP retention design")
+![Dual-NIC source-IP retention design, showing the workload (failover) NIC keeping the same IP on source and target and the replication NIC on a separate routable CIDR](images/vpc-dr-dual-nic-retained-ip.drawio.svg "Dual-NIC source-IP retention design")
 {: caption="Figure 1. Dual-NIC source-IP retention design" caption-side="bottom"}
 
-[Download the editable diagram (draw.io SVG)](../images/vpc-source-ip-retention/vpc-dr-dual-nic-retained-ip.drawio.svg).
+[Download the editable diagram (draw.io SVG)](images/vpc-dr-dual-nic-retained-ip.drawio.svg).
 
 Bold items are the target side and the replication path. Grey items are the production side.
 

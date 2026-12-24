@@ -30,10 +30,10 @@ This document covers the on-premises scenarios to VPC RackWare disaster recovery
 
 The following diagram shows the high-level on-premise to VPC disaster recovery architecture using RackWare RMM.
 
-![On-premises to IBM Cloud VPC disaster recovery with RackWare RMM](../images/vpc-vsi-dr-rackware/rackware-dr-on-prem-high-level.drawio.svg "On-premises to IBM Cloud VPC disaster recovery with RackWare RMM")
+![On-premises to IBM Cloud VPC disaster recovery with RackWare RMM](images/rackware-dr-on-prem-high-level.drawio.svg "On-premises to IBM Cloud VPC disaster recovery with RackWare RMM")
 {: caption="Figure 1. On-premises to {{site.data.keyword.cloud_notm}} VPC disaster recovery with RackWare RMM" caption-side="bottom"}
 
-[Download the editable diagram (draw.io SVG)](../images/vpc-vsi-dr-rackware/rackware-dr-on-prem-high-level.drawio.svg).
+[Download the editable diagram (draw.io SVG)](images/rackware-dr-on-prem-high-level.drawio.svg).
 
 Bold items are RackWare components that the design creates in the DR region. Grey items already exist in the source environment.
 

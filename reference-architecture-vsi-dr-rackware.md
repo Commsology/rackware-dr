@@ -30,10 +30,10 @@ This document covers the cross-region VPC-to-VPC RackWare disaster recovery scen
 
 The following diagram shows the high-level cross-region VPC-to-VPC disaster recovery architecture using RackWare RMM.
 
-![Cross-region VPC-to-VPC disaster recovery with RackWare RMM](../images/vpc-vsi-dr-rackware/rackware-dr-high-level.drawio.svg "Cross-region VPC-to-VPC disaster recovery with RackWare RMM")
+![Cross-region VPC-to-VPC disaster recovery with RackWare RMM](images/rackware-dr-high-level.drawio.svg "Cross-region VPC-to-VPC disaster recovery with RackWare RMM")
 {: caption="Figure 1. Cross-region VPC-to-VPC disaster recovery with RackWare RMM" caption-side="bottom"}
 
-[Download the editable diagram (draw.io SVG)](../images/vpc-vsi-dr-rackware/rackware-dr-high-level.drawio.svg).
+[Download the editable diagram (draw.io SVG)](images/rackware-dr-high-level.drawio.svg).
 
 Bold items are RackWare components that the design creates in the DR region. Grey items already exist in the source environment.
 

@@ -156,4 +156,4 @@ Before this design goes further:
 ## Next steps
 
 - [Keeping your IP addresses after failover on IBM Cloud VPC](05-keeping-your-ip.md) covers what to do when the application cannot cope with changing its IP address.
-- [Cross-region VPC DR for virtual servers with RackWare RMM](../reference-architectures/reference-architecture-vsi-dr-rackware.md) is the full design.
+- [Cross-region VPC DR for virtual servers with RackWare RMM](../reference-architecture-vsi-dr-rackware.md) is the full design.

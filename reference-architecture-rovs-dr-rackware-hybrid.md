@@ -34,10 +34,10 @@ The document is deliberately source-agnostic. RackWare's OS-level SSH replicatio
 
 The following diagram shows the high-level hybrid disaster recovery architecture from an external source environment to ROVS on {{site.data.keyword.cloud_notm}} using RackWare RMM.
 
-![Hybrid disaster recovery from on-premises or other cloud to ROVS with RackWare RMM](../images/rovs-dr-rackware/rovs-dr-hybrid-high-level.drawio.svg "Hybrid disaster recovery from on-premises or other cloud to ROVS with RackWare RMM")
+![Hybrid disaster recovery from on-premises or other cloud to ROVS with RackWare RMM](images/rovs-dr-hybrid-high-level.drawio.svg "Hybrid disaster recovery from on-premises or other cloud to ROVS with RackWare RMM")
 {: caption="Figure 1. Hybrid disaster recovery from an external source environment to ROVS with RackWare RMM" caption-side="bottom"}
 
-[Download the editable diagram (draw.io SVG)](../images/rovs-dr-rackware/rovs-dr-hybrid-high-level.drawio.svg).
+[Download the editable diagram (draw.io SVG)](images/rovs-dr-hybrid-high-level.drawio.svg).
 
 Bold items are the RackWare components in the DR region. Grey items are the source environment.
 

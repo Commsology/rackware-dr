@@ -32,10 +32,10 @@ This document treats Red Hat OpenShift Virtualization Service on {{site.data.key
 
 The following diagram shows the high-level cross-region ROVS-to-ROVS disaster recovery architecture using RackWare RMM.
 
-![Cross-region ROVS-to-ROVS disaster recovery with RackWare RMM](../images/rovs-dr-rackware/rovs-dr-high-level.drawio.svg "Cross-region ROVS-to-ROVS disaster recovery with RackWare RMM")
+![Cross-region ROVS-to-ROVS disaster recovery with RackWare RMM](images/rovs-dr-high-level.drawio.svg "Cross-region ROVS-to-ROVS disaster recovery with RackWare RMM")
 {: caption="Figure 1. Cross-region ROVS-to-ROVS disaster recovery with RackWare RMM" caption-side="bottom"}
 
-[Download the editable diagram (draw.io SVG)](../images/rovs-dr-rackware/rovs-dr-high-level.drawio.svg).
+[Download the editable diagram (draw.io SVG)](images/rovs-dr-high-level.drawio.svg).
 
 Bold items are the RackWare components in the DR region. Grey items are in the production region.
 

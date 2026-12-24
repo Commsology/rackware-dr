@@ -32,12 +32,12 @@ Read the hub page first. It defines the shared design. Then read the scenario pa
 
 ## Reference architectures
 
-1. [RackWare RMM disaster recovery architecture on IBM Cloud](reference-architectures/reference-architecture-rackware-dr.md): the design that all four scenarios share, with sizing, failover, failback and test failover.
-2. [Cross-region VPC DR for virtual servers](reference-architectures/reference-architecture-vsi-dr-rackware.md): VPC in one region to VPC in a second region.
-3. [DR from on-premises VMware to IBM Cloud VPC](reference-architectures/reference-architecture-vsi-dr-rackware-vmware.md): an external source to VPC virtual servers.
-4. [Cross-region OpenShift Virtualization DR](reference-architectures/reference-architecture-rovs-dr-rackware.md): ROVS in one region to ROVS in a second region.
-5. [Hybrid DR to OpenShift Virtualization](reference-architectures/reference-architecture-rovs-dr-rackware-hybrid.md): an external source to ROVS.
-6. [Retain source IP addresses after failover in IBM Cloud VPC](reference-architectures/source-ip-retention-vpc-dr.md): the dual-NIC and Transit Gateway design that keeps the production address.
+1. [RackWare RMM disaster recovery architecture on IBM Cloud](reference-architecture-rackware-dr.md): the design that all four scenarios share, with sizing, failover, failback and test failover.
+2. [Cross-region VPC DR for virtual servers](reference-architecture-vsi-dr-rackware.md): VPC in one region to VPC in a second region.
+3. [DR from on-premises VMware to IBM Cloud VPC](reference-architecture-vsi-dr-rackware-vmware.md): an external source to VPC virtual servers.
+4. [Cross-region OpenShift Virtualization DR](reference-architecture-rovs-dr-rackware.md): ROVS in one region to ROVS in a second region.
+5. [Hybrid DR to OpenShift Virtualization](reference-architecture-rovs-dr-rackware-hybrid.md): an external source to ROVS.
+6. [Retain source IP addresses after failover in IBM Cloud VPC](source-ip-retention-vpc-dr.md): the dual-NIC and Transit Gateway design that keeps the production address.
 
 ## Blog series
 

@@ -155,5 +155,5 @@ Work through these in order:
 
 ## Next steps
 
-- [Retain source IP addresses after failover in IBM Cloud VPC](../reference-architectures/source-ip-retention-vpc-dr.md) is the full design, with the Transit Gateway and routing detail.
-- [Cross-region VPC DR for virtual servers with RackWare RMM](../reference-architectures/reference-architecture-vsi-dr-rackware.md) places it in the full cross-region architecture.
+- [Retain source IP addresses after failover in IBM Cloud VPC](../source-ip-retention-vpc-dr.md) is the full design, with the Transit Gateway and routing detail.
+- [Cross-region VPC DR for virtual servers with RackWare RMM](../reference-architecture-vsi-dr-rackware.md) places it in the full cross-region architecture.

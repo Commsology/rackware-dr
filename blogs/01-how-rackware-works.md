@@ -123,7 +123,7 @@ A RackWare 7.7.4.19 proof of concept found two limits. On Windows, TNG made sync
 faster, but a version made by a TNG sync can hold registry hives that Windows cannot
 bring up to date, so recover Windows from a version made without TNG. On Linux, the
 TNG tracker ships for el6 and el7 kernels only, and no TNG delta sync worked on
-Oracle Linux 7.9. The [architecture overview](../reference-architectures/reference-architecture-rackware-dr.md#virt-sol-rackware-dr-sync-engine)
+Oracle Linux 7.9. The [architecture overview](../reference-architecture-rackware-dr.md#virt-sol-rackware-dr-sync-engine)
 has the detail.
 
 ### Where RackWare is the wrong tool
@@ -165,7 +165,7 @@ Check three things before you take a RackWare design further:
 ## Next steps
 
 - [Hot, Warm or Pilot Light: what you pay when DR is idle](02-hot-warm-pilot-light.md) covers the choice that sets most of your DR bill: whether the recovery target runs, sits switched off, or does not exist until you need it.
-- [RackWare RMM disaster recovery architecture on IBM Cloud](../reference-architectures/reference-architecture-rackware-dr.md) is the full design.
+- [RackWare RMM disaster recovery architecture on IBM Cloud](../reference-architecture-rackware-dr.md) is the full design.
 
 ---
 

@@ -157,5 +157,5 @@ another eighteen months, you are protected for all of them.
 
 ## Next steps
 
-- [DR from on-premises VMware to IBM Cloud VPC](../reference-architectures/reference-architecture-vsi-dr-rackware-vmware.md) is the full design for this pattern.
+- [DR from on-premises VMware to IBM Cloud VPC](../reference-architecture-vsi-dr-rackware-vmware.md) is the full design for this pattern.
 - [Keeping your IP addresses after failover on IBM Cloud VPC](05-keeping-your-ip.md) covers the case where recovered servers must keep their addresses.
