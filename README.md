@@ -6,7 +6,7 @@ This is documentation, not software. It is not an IBM product and not a RackWare
 
 ## Status
 
-The pages describe RackWare RMM version 7.7. The measured figures come from a proof of concept on RMM 7.7.4.19. That proof of concept tested ROVS to ROVS and ROVS to VPC. It did not test a VPC, VMware or other external source. Each page says what it did not test. Treat the designs as a starting point and test them in your own environment before you rely on them.
+The pages describe RackWare RMM version 7.7. The measured figures come from a proof of concept on RMM 7.7.4.19, run in September and October 2026. That proof of concept tested ROVS to ROVS and ROVS to VPC. It did not test a VPC, VMware or other external source. Each page says what it did not test. Treat the designs as a starting point and test them in your own environment before you rely on them.
 
 ## What is here
 

@@ -36,6 +36,9 @@ There are three models when it comes to accessing workloads during disaster-reco
 
 This guide focuses on using the Source-IP retention model in {{site.data.keyword.cloud_notm}} VPC.
 
+The dual-NIC example on this page was not run end to end in the RackWare RMM 7.7.4.19 proof of concept, which used OpenShift Virtualization sources in one region. Statements marked as observed come from that proof of concept.
+{: note}
+
 ## Terms used in this page
 {: #virt-sol-vpc-source-ip-retention-terms}
 

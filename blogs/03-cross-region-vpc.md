@@ -47,7 +47,7 @@ Connectivity between regions is IBM Cloud Transit Gateway. Where IPsec is mandat
 a pair of VPC VPN gateways works instead. The RMM needs TCP 22 to every source
 instance, plus TCP 445 for Windows sources.
 
-## Sizing: storage runs out before CPU
+## Sizing: how many servers one RMM protects
 
 Start from RackWare's published specification: 4 vCPU, 32 GB RAM, a 70 GB boot
 volume and a separate ZFS volume for captured images.
@@ -63,8 +63,9 @@ means more cycles in the same hours:
 | 4 hours | Up to 33 |
 
 **The ZFS volume is sized to total used space across every workload on that RMM**,
-not per server. As you approach the top of that table, storage capacity is what you
-run out of first — before CPU or memory.
+not per server. In the RMM 7.7.4.19 proof of concept, with at most 10 sources, ZFS
+space never stopped a sync; the RMM's CPU ran out first when syncs ran together. The
+top of the table, 33 servers, was not tested.
 
 Larger estates scale sideways. There is no ceiling on the solution, only on one RMM.
 Work out how many you need from the total workload list and your target RPO.
@@ -86,9 +87,6 @@ pattern and the one people forget exists.
 **Start from Inherit Target and make someone justify moving off it.** Keeping the
 production address costs you routing complexity for the life of the system, and
 most workloads do not need it. [Keeping your IP addresses after failover on IBM Cloud VPC](05-keeping-your-ip.md) covers the ones that do.
-
-If you need either of the last two, [Keeping your IP addresses after failover on IBM Cloud VPC](05-keeping-your-ip.md) is entirely about
-making them work on VPC.
 
 ## Decision 2: what crosses between regions?
 
@@ -138,8 +136,8 @@ The design assumes production instances tolerate the sync. RackWare states CPU
 consumption of **50 to 90% on the source** during sync windows. That figure is the vendor's. A 7.7.4.19 proof of concept
 saw a Linux OpenShift source use about one core during a sync.
 
-That is not a lightweight background task, and schedule sync windows with that cost in mind. Measure it on a representative workload before you put an RPO in
-front of anyone.
+That is not a lightweight background task, so schedule sync windows with that cost in mind. Measure it on a representative workload before you put an RPO in front of anyone. The proof of concept did not test a VPC source or a
+cross-region link.
 
 ## Summary
 

@@ -8,7 +8,9 @@ understood, and it is the default choice.
 
 Sometimes you cannot use it. This post is for architects who have hit one of those
 cases on IBM Cloud VPC, where the platform behaves differently from the networks
-this problem was originally solved on.
+this problem was originally solved on. The proof of concept behind this series did
+not test a VPC source, so the two-interface design below has not been run end to end.
+Test it before you rely on it.
 
 ## Terms used in this post
 

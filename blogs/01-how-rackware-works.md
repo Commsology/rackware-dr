@@ -15,7 +15,7 @@ RackWare Management Module (RMM) is built for that situation. This post is for
 architects and infrastructure engineers who know VMware DR well and want to
 understand how RackWare differs before evaluating it. It describes RackWare RMM 7.7.
 The RPO ranges are RackWare's guidance, given in conversation and not in a RackWare
-manual, and the post says so where it quotes them.
+manual, and the post says so where it quotes them. The measured points come from a proof of concept on RMM 7.7.4.19 with OpenShift Virtualization sources. It did not test a VPC, VMware or other external source.
 
 ## Terms used in this post
 
@@ -54,7 +54,7 @@ If you run Zerto or Site Recovery Manager, this is the fastest way in.
 |---|---|---|
 | Virtual Protection Group, Protection Group | **Wave** | A scheduling and grouping unit. Not a write-ordered consistency boundary. |
 | Continuous block replication | **Periodic file-level sync** | RPO comes from your schedule, not a journal. |
-| Journal with point-in-time rewind | *No equivalent* | Latest synced state plus optional retained Capture Images. No rolling history. |
+| Journal with point-in-time rewind | **Image versions**, under a retention policy | Not a continuous journal. One version for each Stage 1 sync, as many as the policy keeps. A failover group always recovers the newest. |
 | Per-host replication appliance | *No equivalent* | One central RMM server. Nothing on your hosts. |
 | Non-disruptive test from a journal | **Validation after Assign** | Testing means applying an image to a target and checking it. |
 | Reverse protection | **Failback** | Supported, configured more explicitly. |
@@ -105,9 +105,12 @@ The LVM or VSS snapshot captures the files on disk at a coherent moment. That is
 file-system consistency.
 
 A database that is mid-write when the snapshot runs is captured crash-consistent,
-and recovers as though from a power cut. If a workload needs better, quiesce it with
-a pre-Assign script and release it with a post-Assign script. Those hooks are part
-of the RackWare policy and have to be written per workload. Nothing is automatic.
+and recovers as though from a power cut. If a workload needs better, pause it for
+the snapshot with a RackWare plugin, which runs a freeze script just before the
+snapshot and a thaw script just after. The plugin is not a DR policy hook. You write
+the pause for each workload; nothing is automatic. The
+[architecture overview](../reference-architecture-rackware-dr.md#virt-sol-rackware-dr-app-consistent)
+says how, and what behaves differently on Windows.
 
 ## RPO depends on which sync engine you pick
 
@@ -119,7 +122,8 @@ RackWare's guidance, given in conversation and not in a RackWare manual:
   list instead of re-scanning. Typical RPO **10 to 15 minutes**. RackWare classes TNG
   as beta.
 
-A RackWare 7.7.4.19 proof of concept found two limits. On Windows, TNG made syncs
+A RackWare 7.7.4.19 proof of concept found three limits. A DR policy could not turn
+TNG on; it ran only from a manual loop. On Windows, TNG made syncs
 faster, but a version made by a TNG sync can hold registry hives that Windows cannot
 bring up to date, so recover Windows from a version made without TNG. On Linux, the
 TNG tracker ships for el6 and el7 kernels only, and no TNG delta sync worked on
@@ -156,7 +160,7 @@ before the first test, not after it.
 
 Check three things before you take a RackWare design further:
 
-1. **Can you live with 30 to 60 minutes of data loss**, or 10 to 15 with TNG? If not, stop here.
+1. **Can you live with 30 to 60 minutes of data loss**, or 10 to 15 with TNG (which a DR policy could not turn on in 7.7.4.19)? If not, stop here.
 2. **Which of your applications need write ordering across servers?** Those need
    design work a Wave will not do for you.
 3. **Who is building DNS, Active Directory and key management on the DR side?**

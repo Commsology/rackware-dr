@@ -122,13 +122,16 @@ the annual cost of that idle capacity is.
 ## Pilot Light depends on automation that only runs on your worst day
 
 Pilot Light works only if RackWare can build the target when the time comes. On IBM
-Cloud VPC it does, provisioning virtual server instances at Assign time. From RMM
-7.7 it does the same into Red Hat OpenShift Virtualization.
+Cloud VPC it does, provisioning virtual server instances at Assign time. RackWare lists the same for
+Red Hat OpenShift Virtualization from RMM 7.7, but on IBM Cloud with RMM 7.7.4.19 it
+is blocked by defects, pending fixes. The
+[architecture overview](../reference-architecture-rackware-dr.md#virt-sol-rackware-dr-target-state)
+has the detail.
 
-That creates a risk Hot does not have. The provisioning step runs
+Relying on RackWare to build the target creates a risk Hot does not have. The provisioning step runs
 for the first time during an actual disaster unless you deliberately rehearse it.
 
-Here is a concrete way it fails. Autoprovisioning Linux machines into OpenShift
+The OpenShift path also shows how a small omission can stop a recovery. Autoprovisioning Linux machines into OpenShift
 Virtualization needs a 765 MB rescue ISO sitting in `/opt/iso/` on the RMM server.
 The installer offers to fetch it and **defaults to no**. Say no, or inherit a server
 from someone who did, and nothing at all goes wrong — until the day you fail over,

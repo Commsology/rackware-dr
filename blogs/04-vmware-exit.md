@@ -35,6 +35,11 @@ networking is proven. The DR runbook exists.
 
 Each wave stays reversible until you decide otherwise.
 
+The proof of concept behind the measured points in this series (RMM 7.7.4.19) did
+not test a VMware source or any source outside IBM Cloud, and it did not test
+failback to an external source. Test this pattern on your own estate before you rely
+on it.
+
 ## Why the replication method is what makes this possible
 
 RackWare RMM replicates the file system inside the guest operating system over an
@@ -99,9 +104,9 @@ tells you whether you can keep up afterwards.
 
 Two numbers to hold on to. RackWare's documented floor is **100 Mbit/s of stable
 capacity** available to the replication server. And the sync is not free on the
-source: expect **50 to 90% CPU** on the protected machine during a sync window.
-That second figure is not in most proposals, and it changes when you are allowed to
-schedule.
+source: RackWare states **50 to 90% CPU** on the protected machine during a sync
+window. That is the vendor's figure; a Linux OpenShift source in the proof of concept
+used about one core. It changes when you are allowed to schedule.
 
 ### The first sync may need physical disks
 
@@ -123,7 +128,9 @@ IBM Cloud gives you two destinations, and you need not pick one for everything:
 - Red Hat OpenShift Virtualization, where you want virtual machines managed
   alongside container workloads on one platform
 
-The DR-first pattern works the same into either.
+The DR-first pattern applies to both, with one limit: on IBM Cloud with RMM
+7.7.4.19, RackWare cannot yet create the OpenShift virtual machine at failover, so
+build that target in advance.
 
 ## What projects underestimate
 

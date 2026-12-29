@@ -23,7 +23,7 @@ production: false
 Understand how RackWare RMM replicates virtual machines and orchestrates failover on IBM Cloud, across VPC, OpenShift Virtualization, and on-premises sources.
 {: shortdesc}
 
-RackWare Management Module (RMM) DR provides agentless, OS-level replication and orchestrated failover for virtual machine workloads. This document describes the architecture that applies across all four source-and-target combinations validated on {{site.data.keyword.cloud_notm}}.
+RackWare Management Module (RMM) DR provides agentless, OS-level replication and orchestrated failover for virtual machine workloads. This document describes the architecture that applies across all four source-and-target combinations that the scenario pages describe on {{site.data.keyword.cloud_notm}}. The proof of concept did not test all four; see the note about measurements on this page.
 
 This documentation groups the architectures into two scenarios:
 
@@ -415,7 +415,7 @@ The following constraints are component-level compatibility requirements. They a
 * Supported source operating systems are listed in RackWare's RMM Planning, Deployment and Prerequisites guide. As of v7.7: RHEL 5.2 through 10.x, CentOS 5.2 through 8.x, Oracle Linux 5.6 through 10.x, AlmaLinux 8, 9 and 10, Rocky Linux 8, 9 and 10, SLES 11, 12 and 15 (no btrfs), Ubuntu 12 through 24, Debian 8 through 13, Amazon Linux 2 and 2023, and Windows 7 through Windows Server 2022. 32-bit versions are supported where they exist. Refer to the RackWare document for the authoritative current list.
 * Source servers may use UEFI or BIOS, except RHEL, CentOS and Oracle Linux 5.x, which are not supported on UEFI.
 * btrfs file systems are not supported by the sync engines.
-* Linux sources must run LVM or device mapper, with free extents of at least 15% of used space in every volume group. Windows sources need VSS shadow storage of 15% of used space (RMM 7.7 Planning, Deployment and Prerequisites guide, sections 7.2.1, 7.2.2 and 7.3.1). See [Data flows](#virt-sol-rackware-dr-data-flow) for what RMM 7.7.4.19 does when a Linux source has no LVM. `rw host show` reports the free-extent percentage.
+* Linux sources must run LVM or device mapper, with free extents of at least 15% of used space in every volume group. Windows sources need VSS shadow storage of 15% of used space (RMM 7.7 Planning, Deployment and Prerequisites guide, sections 7.2.1, 7.2.2 and 7.3.1). See [Stage 1 and Stage 2 replication](#virt-sol-rackware-dr-stages) for what RMM 7.7.4.19 does when a Linux source has no LVM. `rw host show` reports the free-extent percentage.
 * Windows sources need the antivirus process and folder exclusions in section 7.3.3 of the Planning guide. Without them, a Windows sync with nothing changed took 4.5 times longer in the RMM 7.7.4.19 proof of concept, with no warning.
 * The RMM Server must not have Secure Boot enabled.
 * SELinux must be disabled on the RMM Server unless RackWare is engaged for a custom configuration.

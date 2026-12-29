@@ -4,7 +4,7 @@ Choose a RackWare RMM disaster recovery design for IBM Cloud with six reference 
 
 RackWare Management Module (RMM) copies the file system of a running server to a recovery site and can start the copy there. It works at the guest operating system level, so the source can be an IBM Cloud VPC server, an OpenShift Virtualization virtual machine, a VMware or Hyper-V virtual machine, a bare metal server or a server in another cloud. The target is a virtual server for VPC or an OpenShift Virtualization virtual machine on IBM Cloud.
 
-This section holds the reference architectures and the blog series for those designs. It covers RackWare RMM version 7.7. Measured figures on the pages come from a proof of concept on RMM 7.7.4.19, and each page says what that proof of concept did not test.
+This section holds the reference architectures and the blog series for those designs. It covers RackWare RMM version 7.7. Measured figures on the pages come from a proof of concept on RMM 7.7.4.19, run in September and October 2026, and each page says what that proof of concept did not test.
 
 ![RackWare DR modes: in-cloud and hybrid, for VPC and ROVS targets](images/rackware-dr-modes.drawio.svg)
 
