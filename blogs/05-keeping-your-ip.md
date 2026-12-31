@@ -114,15 +114,16 @@ one receives traffic.
 
 **BGP.** Both sites advertise the range, production with higher preference. If
 production fails its advertisement is withdrawn and the network reconverges on DR
-automatically, with no manual step. For a partial test, advertise a /32 host route
+automatically, with no manual routing step. You still open the security groups and
+network ACLs on the DR interface. For a partial test, advertise a /32 host route
 from DR — longest-prefix-match steers that one server while everything else stays at
 production.
 
 **Static routes.** The range is not advertised. A static route points at production,
 and failover means re-pointing it. Tests use /32 static routes.
 
-BGP is the better answer if you have it, because failover becomes the absence of an
-advertisement rather than a task someone has to remember.
+BGP is the better answer if you have it, because the routing change needs only the
+loss of an advertisement, not a task someone has to remember.
 
 ## Where to enforce non-advertisement
 

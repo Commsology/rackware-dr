@@ -149,8 +149,8 @@ Site-to-site VPN connections advertise differently by mode:
 
 | Prefix | DNS-based cutover (no retention) | Source-IP retention | Bubble-test subnet |
 | -------------- | -------------- | -------------- | -------------- |
-| Source application CIDR | May be advertised between regions; no IP collision because the target uses its own DR-region IP. | Only advertised in steady state. | Subnet re-uses the source CIDR; remains local to the DR-region VPC and must not be advertised. |
-| DR-region target workload CIDR | May be advertised between regions. | Only advertised in failover. | Subnet re-uses the source CIDR; remains local to the DR-region VPC and must not be advertised. |
+| Source application CIDR | May be advertised between regions; no IP collision because the target uses its own DR-region IP. | Not advertised between regions in steady state. Toward the corporate network: with BGP, advertised from the production site with the higher preference; with static routes, not advertised, and a static route points to production. | Subnet re-uses the source CIDR; remains local to the DR-region VPC and must not be advertised. |
+| DR-region target workload CIDR | May be advertised between regions. | Not advertised between regions in steady state. Toward the corporate network: with BGP, advertised from the DR site in steady state too, with the lower preference; with static routes, not advertised, and the static route is re-pointed to DR at failover. | Subnet re-uses the source CIDR; remains local to the DR-region VPC and must not be advertised. |
 | Replication CIDRs | Not required, as replication can use workload subnets. | Advertised between regions. Required for cross-region replication traffic. | Not advertised. |
 {: caption="Prefix advertisement by retention mode" caption-side="bottom"}
 
@@ -227,14 +227,14 @@ Each VPC connects to the corporate network through a Local Transit Gateway and a
 
 Both sites present the workload CIDR (10.10.1.0/24) to the corporate network, so which site receives client traffic is decided by routing, in one of two ways:
 
-* **Option 1 — BGP.** Both sites advertise 10.10.1.0/24, with the production route given higher BGP preference. In normal operations the corporate network prefers production. If the production site fails, its advertisement is withdrawn and BGP reconverges automatically onto the DR advertisement, with no manual step required. For test, one or more /32 host routes are advertised from DR; longest-prefix-match steers just those hosts to DR while the rest of 10.10.1.0/24 stays at production.
+* **Option 1 — BGP.** Both sites advertise 10.10.1.0/24, with the production route given higher BGP preference. In normal operations the corporate network prefers production. If the production site fails, its advertisement is withdrawn and BGP reconverges automatically onto the DR advertisement, with no manual routing step. The security groups and network ACLs on the DR failover interface must still be opened. For test, one or more /32 host routes are advertised from DR; longest-prefix-match steers just those hosts to DR while the rest of 10.10.1.0/24 stays at production.
 * **Option 2 — Static routes.** The workload subnet is not advertised to the corporate network. A static route for 10.10.1.0/24 points to the production VPC in normal operations; failover is performed by re-pointing that static route to the DR VPC. For test, one or more /32 static routes are added, pointing to the DR site.
 
 ### In normal operations
 {: #virt-sol-vpc-source-ip-retention-example-normal}
 
-* The source {{site.data.keyword.vsi_is_short}} serves clients on 10.10.1.50 through its production interface. Its replication interface (10.20.1.50) sends the byte-level write stream to the target.
-* The target {{site.data.keyword.vsi_is_short}} runs and receives the stream on its replication interface (10.30.1.50). Its failover interface holds 10.10.1.50, but the security groups and network ACLs on that interface block all traffic, so the duplicate address is dormant: no client traffic, and the running DR {{site.data.keyword.vsi_is_short}} cannot reach corporate services (for example Active Directory) with the duplicate source IP.
+* The source {{site.data.keyword.vsi_is_short}} serves clients on 10.10.1.50 through its production interface. Replication uses its replication interface (10.20.1.50). RackWare RMM runs a periodic file-level sync. An agent-based product sends a continuous stream of writes.
+* The target {{site.data.keyword.vsi_is_short}} runs and receives the replicated data on its replication interface (10.30.1.50). Its failover interface holds 10.10.1.50, but the security groups and network ACLs on that interface block all traffic, so the duplicate address is dormant: no client traffic, and the running DR {{site.data.keyword.vsi_is_short}} cannot reach corporate services (for example Active Directory) with the duplicate source IP.
 * The corporate network reaches the workload at the production site, because routing prefers production (BGP preference, or a static route to production).
 * The global Transit Gateway advertises only the replication subnets.
 
@@ -249,7 +249,7 @@ Both sites present the workload CIDR (10.10.1.0/24) to the corporate network, so
 ### In test
 {: #virt-sol-vpc-source-ip-retention-example-test}
 
-* A test copy is brought up without disturbing production or the live replication stream.
+* A test copy is brought up without disturbing production or replication.
 * One or more single IP addresses are steered to DR: advertise one or more /32 host routes from DR (BGP), or add one or more /32 static routes to DR. Longest-prefix-match sends just those hosts to DR; the rest of 10.10.1.0/24 continues to resolve to production.
 * The DR orchestration test failover brings the recovered instance up in isolation. Production keeps running and replication continues uninterrupted. Security groups on the failover interface are opened only for the test.
 
